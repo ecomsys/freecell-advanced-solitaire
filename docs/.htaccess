@@ -1,0 +1,39 @@
+RewriteEngine On
+
+# -----------------------------------------------------------
+# ПРАВИЛА ДЛЯ ПАСЬЯНСА СОЛИТЕР (FreeCell)
+# Папка: /games/soliter/
+# -----------------------------------------------------------
+
+# Перенаправляем HTTP на HTTPS (опционально, но рекомендую)
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Игнорируем реальные файлы и папки
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Игнорируем статические ассеты Vite (чтобы не перехватывались)
+RewriteCond %{REQUEST_URI} \.(css|js|png|jpg|jpeg|gif|svg|ico|webp|mp3|woff|woff2|ttf|json)$ [NC]
+RewriteRule ^ - [L]
+
+# Игнорируем папки Vite ассетов
+RewriteCond %{REQUEST_URI} ^/games/soliter/assets/ [OR]
+RewriteCond %{REQUEST_URI} ^/games/soliter/src/ [OR]
+RewriteCond %{REQUEST_URI} ^/games/soliter/favicons/ [OR]
+RewriteCond %{REQUEST_URI} ^/games/soliter/sounds/ [OR]
+RewriteCond %{REQUEST_URI} ^/games/soliter/icons/
+RewriteRule ^ - [L]
+
+# Специальные правила для HTML страниц
+RewriteRule ^rules\.html$ /games/soliter/rules.html [L]
+RewriteRule ^index\.html$ /games/soliter/index.html [L]
+
+# Корень папки → index.html
+RewriteRule ^$ /games/soliter/index.html [L]
+
+# Всё остальное → проверяем: если это index.html или rules.html, пусть идёт
+# Если нет — редирект на index.html (но лучше 404)
+RewriteCond %{REQUEST_URI} !^/games/soliter/(index\.html|rules\.html)$
+RewriteRule ^(.*)$ /games/soliter/index.html [L,QSA]

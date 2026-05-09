@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>SVG &lt;symbol&gt; sprite preview | svg-sprite</title>
+        <style>
+            body {
+                padding: 0;
+                margin: 0;
+                color: #666;
+                background: #fafafa;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 1em;
+                line-height: 1.4;
+            }
+
+            header {
+                display: block;
+                padding: 3em 3em 2em;
+                background-color: #fff;
+            }
+
+            header p {
+                margin: 2em 0 0;
+            }
+
+            section {
+                border-top: 1px solid #eee;
+                padding: 2em 3em 0;
+            }
+
+            section ul {
+                margin: 0;
+                padding: 0;
+            }
+
+            section li {
+                display: inline-block;
+                background-color: #fff;
+                position: relative;
+                margin: 0 2em 2em 0;
+                vertical-align: top;
+                border: 1px solid #ccc;
+                padding: 1em 1em 3em;
+                cursor: default;
+            }
+
+            .icon-box {
+                margin: 0;
+                width: 144px;
+                height: 144px;
+                position: relative;
+                background: #ccc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath fill='%23fff' d='M6 0h6v6H6zM0 6h6v6H0z'/%3E%3C/svg%3E") top left repeat;
+                border: 1px solid #ccc;
+                display: table-cell;
+                vertical-align: middle;
+                text-align: center;
+            }
+
+            .icon {
+                display: inline-block;
+            }
+
+            h1 {
+                margin-top: 0;
+            }
+
+            h2 {
+                margin: 0;
+                padding: 0;
+                font-size: 1em;
+                font-weight: 400;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                position: absolute;
+                left: 1em;
+                right: 1em;
+                bottom: 1em;
+            }
+
+            footer {
+                display: block;
+                margin: 0;
+                padding: 0 3em 3em;
+            }
+
+            footer p {
+                margin: 0;
+                font-size: .7em;
+            }
+
+            footer a {
+                color: #0f7595;
+                margin-left: 0;
+            }
+        </style>
+
+<!--
+Sprite shape dimensions
+====================================================================================================
+You will need to set the sprite shape dimensions via CSS when you use them as inline SVG, otherwise
+they would become a huge 100% in size. You may use the following dimension classes for doing so.
+They might well be outsourced to an external stylesheet of course.
+-->
+
+<style>
+ .svg-back-dims { width: 64px; height: 64px; }
+ .svg-bot-dims { width: 24px; height: 24px; }
+ .svg-freecell-dims { width: 24px; height: 24px; }
+ .svg-gamepad-dims { width: 24px; height: 24px; }
+ .svg-home-dims { width: 24px; height: 24px; }
+ .svg-list-dims { width: 24px; height: 24px; }
+ .svg-monitor-dims { width: 24px; height: 24px; }
+ .svg-move-dims { width: 24px; height: 24px; }
+ .svg-refresh-dims { width: 1536px; height: 1536px; }
+ .svg-rules-dims { width: 24px; height: 24px; }
+ .svg-smartphone-dims { width: 24px; height: 24px; }
+ .svg-sparkless-dims { width: 24px; height: 24px; }
+ .svg-stack-dims { width: 24px; height: 24px; }
+ .svg-target-dims { width: 24px; height: 24px; }
+</style>
+
+<!--
+====================================================================================================
+-->
+
+    </head>
+    <body>
+
+<!--
+Inline <symbol> SVG sprite
+====================================================================================================
+This is an inlined version of the generated SVG sprite. The single images may be <use>d everywhere
+below within this document. Please see
+
+    https://github.com/svg-sprite/svg-sprite/blob/main/docs/configuration.md#defs--symbol-mode
+
+for further details on how to create this embeddable sprite variant.
+-->
+
+<svg width="0" height="0" style="position:absolute">
+     <symbol viewBox="0 0 24 24" fill="none" id="back" xmlns="http://www.w3.org/2000/svg"><path d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81v8.37C2 19.83 4.17 22 7.81 22h8.37c3.64 0 5.81-2.17 5.81-5.81V7.81C22 4.17 19.83 2 16.19 2Zm-2.27 14.13H9c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h4.92c1.28 0 2.33-1.04 2.33-2.33s-1.04-2.33-2.33-2.33H8.85l.26.26c.29.3.29.77-.01 1.07-.15.15-.34.22-.53.22s-.38-.07-.53-.22L6.47 9.72a.754.754 0 0 1 0-1.06l1.57-1.57c.29-.29.77-.29 1.06 0 .29.29.29.77 0 1.06l-.33.33h5.15c2.11 0 3.83 1.72 3.83 3.83 0 2.11-1.72 3.82-3.83 3.82Z" fill="currentColor"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="blucide blucide-bot-icon blucide-bot" viewBox="0 0 24 24" id="bot" xmlns="http://www.w3.org/2000/svg"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="clucide clucide-square-dashed-icon clucide-square-dashed" viewBox="0 0 24 24" id="freecell" xmlns="http://www.w3.org/2000/svg"><path d="M5 3a2 2 0 0 0-2 2M19 3a2 2 0 0 1 2 2M21 19a2 2 0 0 1-2 2M5 21a2 2 0 0 1-2-2M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dlucide dlucide-gamepad2-icon dlucide-gamepad-2" viewBox="0 0 24 24" id="gamepad" xmlns="http://www.w3.org/2000/svg"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="elucide elucide-house-icon elucide-house" viewBox="0 0 24 24" id="home" xmlns="http://www.w3.org/2000/svg"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+     <symbol viewBox="0 0 24 24" id="list" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5m0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5m0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5M7 19h14v-2H7zm0-6h14v-2H7zm0-8v2h14V5z"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="glucide glucide-monitor-icon glucide-monitor" viewBox="0 0 24 24" id="monitor" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hlucide hlucide-move-icon hlucide-move" viewBox="0 0 24 24" id="move" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M5 9l-3 3 3 3M9 5l3-3 3 3"/></symbol>
+     <symbol viewBox="0 0 1536 1536" id="refresh" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M1511 928q0 5-1 7-64 268-268 434.5T764 1536q-146 0-282.5-55T238 1324l-129 129q-19 19-45 19t-45-19-19-45V960q0-26 19-45t45-19h448q26 0 45 19t19 45-19 45l-137 137q71 66 161 102t187 36q134 0 250-65t186-179q11-17 53-117 8-23 30-23h192q13 0 22.5 9.5t9.5 22.5m25-800v448q0 26-19 45t-45 19h-448q-26 0-45-19t-19-45 19-45l138-138Q969 256 768 256q-134 0-250 65T332 500q-11 17-53 117-8 23-30 23H50q-13 0-22.5-9.5T18 608v-7q65-268 270-434.5T768 0q146 0 284 55.5T1297 212l130-129q19-19 45-19t45 19 19 45"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="jlucide jlucide-scale-icon jlucide-scale" viewBox="0 0 24 24" id="rules" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M19 8l3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7M7 21h10"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="klucide klucide-smartphone-icon klucide-smartphone" viewBox="0 0 24 24" id="smartphone" xmlns="http://www.w3.org/2000/svg"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="llucide llucide-sparkles-icon llucide-sparkles" viewBox="0 0 24 24" id="sparkless" xmlns="http://www.w3.org/2000/svg"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mlucide mlucide-layers-plus-icon mlucide-layers-plus" viewBox="0 0 24 24" id="stack" xmlns="http://www.w3.org/2000/svg"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 .83.18 2 2 0 0 0 .83-.18l8.58-3.9a1 1 0 0 0 0-1.831zM16 17h6M19 14v6M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 .825.178M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l2.116-.962"/></symbol>
+     <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nlucide nlucide-target-icon nlucide-target" viewBox="0 0 24 24" id="target" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+</svg>
+
+<!--
+====================================================================================================
+-->
+
+        <header>
+            <h1>SVG <code>&lt;symbol&gt;</code> sprite preview</h1>
+            <p>This preview features two methods of using the generated sprite in conjunction with inline SVG. Please have a look at the HTML source for further details and be aware of the following constraints:</p>
+            <ul>
+                <li>Your browser has to <a href="https://caniuse.com/svg-html5" target="_blank" rel="noopener noreferrer">support inline SVG</a> for these techniques to work.</li>
+                <li>The embedded sprite (A) slightly differs from the generated external one. Please <a href="https://github.com/svg-sprite/svg-sprite/blob/main/docs/configuration.md#defs--symbol-mode" target="_blank" rel="noopener noreferrer">see the documentation</a> for details on how to create such an embeddable sprite.</li>
+            </ul>
+        </header>
+        <section>
+
+<!--
+A) Inline SVG with embedded sprite
+====================================================================================================
+These SVG images make use of fragment identifiers (IDs) and are extracted out of the inline sprite
+embedded above. They may be styled via CSS.
+-->
+
+            <h3>A) Inline SVG with embedded sprite</h3>
+            <ul>
+
+             <li title="back">
+                    <div class="icon-box">
+                        <svg class="svg-back-dims">
+                            <use xlink:href="#back"></use>
+                        </svg>
+                    </div>
+                    <h2>back, </h2>
+                </li>
+             <li title="bot">
+                    <div class="icon-box">
+                        <svg class="svg-bot-dims">
+                            <use xlink:href="#bot"></use>
+                        </svg>
+                    </div>
+                    <h2>bot, </h2>
+                </li>
+             <li title="freecell">
+                    <div class="icon-box">
+                        <svg class="svg-freecell-dims">
+                            <use xlink:href="#freecell"></use>
+                        </svg>
+                    </div>
+                    <h2>freecell, </h2>
+                </li>
+             <li title="gamepad">
+                    <div class="icon-box">
+                        <svg class="svg-gamepad-dims">
+                            <use xlink:href="#gamepad"></use>
+                        </svg>
+                    </div>
+                    <h2>gamepad, </h2>
+                </li>
+             <li title="home">
+                    <div class="icon-box">
+                        <svg class="svg-home-dims">
+                            <use xlink:href="#home"></use>
+                        </svg>
+                    </div>
+                    <h2>home, </h2>
+                </li>
+             <li title="list">
+                    <div class="icon-box">
+                        <svg class="svg-list-dims">
+                            <use xlink:href="#list"></use>
+                        </svg>
+                    </div>
+                    <h2>list, </h2>
+                </li>
+             <li title="monitor">
+                    <div class="icon-box">
+                        <svg class="svg-monitor-dims">
+                            <use xlink:href="#monitor"></use>
+                        </svg>
+                    </div>
+                    <h2>monitor, </h2>
+                </li>
+             <li title="move">
+                    <div class="icon-box">
+                        <svg class="svg-move-dims">
+                            <use xlink:href="#move"></use>
+                        </svg>
+                    </div>
+                    <h2>move, </h2>
+                </li>
+             <li title="refresh">
+                    <div class="icon-box">
+                        <svg class="svg-refresh-dims">
+                            <use xlink:href="#refresh"></use>
+                        </svg>
+                    </div>
+                    <h2>refresh, </h2>
+                </li>
+             <li title="rules">
+                    <div class="icon-box">
+                        <svg class="svg-rules-dims">
+                            <use xlink:href="#rules"></use>
+                        </svg>
+                    </div>
+                    <h2>rules, </h2>
+                </li>
+             <li title="smartphone">
+                    <div class="icon-box">
+                        <svg class="svg-smartphone-dims">
+                            <use xlink:href="#smartphone"></use>
+                        </svg>
+                    </div>
+                    <h2>smartphone, </h2>
+                </li>
+             <li title="sparkless">
+                    <div class="icon-box">
+                        <svg class="svg-sparkless-dims">
+                            <use xlink:href="#sparkless"></use>
+                        </svg>
+                    </div>
+                    <h2>sparkless, </h2>
+                </li>
+             <li title="stack">
+                    <div class="icon-box">
+                        <svg class="svg-stack-dims">
+                            <use xlink:href="#stack"></use>
+                        </svg>
+                    </div>
+                    <h2>stack, </h2>
+                </li>
+             <li title="target">
+                    <div class="icon-box">
+                        <svg class="svg-target-dims">
+                            <use xlink:href="#target"></use>
+                        </svg>
+                    </div>
+                    <h2>target, </h2>
+                </li>
+         </ul>
+
+<!--
+====================================================================================================
+-->
+
+        </section>
+        <section>
+
+<!--
+B) Inline SVG with external sprite
+====================================================================================================
+These SVG images make use of an URL + fragment identifiers (IDs) and refer to the regular external
+SVG sprite. They may be styled via CSS.
+-->
+
+            <h3>B) Inline SVG with external sprite</h3>
+            <ul>
+
+             <li title="back">
+                    <div class="icon-box">
+                        <svg class="svg-back-dims">
+                            <use xlink:href="sprite.svg#back"></use>
+                        </svg>
+                    </div>
+                    <h2>back</h2>
+                </li>
+             <li title="bot">
+                    <div class="icon-box">
+                        <svg class="svg-bot-dims">
+                            <use xlink:href="sprite.svg#bot"></use>
+                        </svg>
+                    </div>
+                    <h2>bot</h2>
+                </li>
+             <li title="freecell">
+                    <div class="icon-box">
+                        <svg class="svg-freecell-dims">
+                            <use xlink:href="sprite.svg#freecell"></use>
+                        </svg>
+                    </div>
+                    <h2>freecell</h2>
+                </li>
+             <li title="gamepad">
+                    <div class="icon-box">
+                        <svg class="svg-gamepad-dims">
+                            <use xlink:href="sprite.svg#gamepad"></use>
+                        </svg>
+                    </div>
+                    <h2>gamepad</h2>
+                </li>
+             <li title="home">
+                    <div class="icon-box">
+                        <svg class="svg-home-dims">
+                            <use xlink:href="sprite.svg#home"></use>
+                        </svg>
+                    </div>
+                    <h2>home</h2>
+                </li>
+             <li title="list">
+                    <div class="icon-box">
+                        <svg class="svg-list-dims">
+                            <use xlink:href="sprite.svg#list"></use>
+                        </svg>
+                    </div>
+                    <h2>list</h2>
+                </li>
+             <li title="monitor">
+                    <div class="icon-box">
+                        <svg class="svg-monitor-dims">
+                            <use xlink:href="sprite.svg#monitor"></use>
+                        </svg>
+                    </div>
+                    <h2>monitor</h2>
+                </li>
+             <li title="move">
+                    <div class="icon-box">
+                        <svg class="svg-move-dims">
+                            <use xlink:href="sprite.svg#move"></use>
+                        </svg>
+                    </div>
+                    <h2>move</h2>
+                </li>
+             <li title="refresh">
+                    <div class="icon-box">
+                        <svg class="svg-refresh-dims">
+                            <use xlink:href="sprite.svg#refresh"></use>
+                        </svg>
+                    </div>
+                    <h2>refresh</h2>
+                </li>
+             <li title="rules">
+                    <div class="icon-box">
+                        <svg class="svg-rules-dims">
+                            <use xlink:href="sprite.svg#rules"></use>
+                        </svg>
+                    </div>
+                    <h2>rules</h2>
+                </li>
+             <li title="smartphone">
+                    <div class="icon-box">
+                        <svg class="svg-smartphone-dims">
+                            <use xlink:href="sprite.svg#smartphone"></use>
+                        </svg>
+                    </div>
+                    <h2>smartphone</h2>
+                </li>
+             <li title="sparkless">
+                    <div class="icon-box">
+                        <svg class="svg-sparkless-dims">
+                            <use xlink:href="sprite.svg#sparkless"></use>
+                        </svg>
+                    </div>
+                    <h2>sparkless</h2>
+                </li>
+             <li title="stack">
+                    <div class="icon-box">
+                        <svg class="svg-stack-dims">
+                            <use xlink:href="sprite.svg#stack"></use>
+                        </svg>
+                    </div>
+                    <h2>stack</h2>
+                </li>
+             <li title="target">
+                    <div class="icon-box">
+                        <svg class="svg-target-dims">
+                            <use xlink:href="sprite.svg#target"></use>
+                        </svg>
+                    </div>
+                    <h2>target</h2>
+                </li>
+         </ul>
+
+<!--
+====================================================================================================
+-->
+
+        </section>
+        <footer>
+            <p>Generated at Sat, 09 May 2026 12:48:34 GMT by <a href="https://github.com/svg-sprite/svg-sprite" target="_blank" rel="noopener noreferrer">svg-sprite</a>.</p>
+        </footer>
+    </body>
+</html>

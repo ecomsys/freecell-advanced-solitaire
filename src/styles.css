@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ========================================
+   БАЗОВЫЕ СБРОСЫ И НАСТРОЙКИ
+   ======================================== */
+* {
+  -webkit-tap-highlight-color: transparent; /* Убираем синюю вспышку при тапе */
+}
+/* В САМОЕ НАЧАЛО файла */
+html {
+  scroll-behavior: auto !important; /* Отключаем плавный скролл для мгновенного отклика */
+  overscroll-behavior-y: contain;   /* Блокируем "резиновый" отскок на iOS */
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* #app больше не должен мешать скроллу */
+#app {
+  min-height: 100%;
+  /* УБЕРИ отсюда overflow, height, scroll-behavior */
+}
+
+/* Контейнер игры */
+.container {
+  min-width: 20rem;
+  max-width: 68.75rem;
+}
+
+
+
+/* ========================================
+   ИГРОВЫЕ ЗОНЫ
+   ======================================== */
+#columns > div,
+#free-cells > div,
+#foundations > div {
+  transition: none; /* Отключаем переходы для слотов */
+}
+
+#columns,
+#free-cells,
+#foundations {
+  touch-action: pan-y; /* Разрешаем вертикальный скролл внутри зон */
+}
+
+/* ========================================
+   КАРТЫ: ТАЧ-ОПТИМИЗАЦИЯ
+   ======================================== */
+.card,
+[class*="w-card-"] {
+  touch-action: manipulation; /* Убираем задержку тапа на мобильных */
+}
+
+/* Увеличенная зона касания для мобильных */
+@media (hover: none) and (pointer: coarse) {
+  [class*="w-card-"]::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem;
+    z-index: -1;
+  }
+}
+
+/* ========================================
+   ПОДСВЕТКА КАРТ (драг-статусы)
+   ======================================== */
+/* 🟢 Зелёная: можно в фундамент или фрицел */
+.card-draggable-ready {
+  cursor: grab;
+  box-shadow: 
+    0 0 0 0.06rem #22c55e, 
+    0 0 0 0.12rem #16a34a, 
+    0 0.12rem 0.25rem rgba(0, 0, 0, 0.2);
+  filter: brightness(1.05);
+  animation: pulse-green 2s infinite;
+  will-change: box-shadow, transform;
+}
+
+.card-draggable-ready:active {
+  cursor: grabbing;
+}
+
+@keyframes pulse-green {
+  0%, 100% { 
+    box-shadow: 0 0 0 0.06rem #22c55e, 0 0 0 0.12rem #16a34a; 
+  }
+  50% { 
+    box-shadow: 0 0 0 0.06rem #22c55e, 0 0 0 0.18rem #16a34a; 
+  }
+}
+
+/* 🟠 Оранжевая: только в колонку */
+.card-draggable-column {
+  cursor: grab;
+  box-shadow: 
+    0 0 0 0.06rem #fb923c, 
+    0 0 0 0.12rem #f97316, 
+    0 0.12rem 0.25rem rgba(0, 0, 0, 0.2);
+  filter: brightness(1.03);
+  will-change: box-shadow, transform;
+}
+
+.card-draggable-column:active {
+  cursor: grabbing;
+}
+
+/* Усиливаем подсветку на тач-устройствах */
+@media (hover: none) and (pointer: coarse) {
+  .card-draggable-ready,
+  .card-draggable-column {
+    box-shadow: 
+      0 0 0 0.09rem #22c55e, 
+      0 0 0 0.18rem #16a34a,
+      0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+  }
+  .card-draggable-column {
+    box-shadow: 
+      0 0 0 0.09rem #fb923c, 
+      0 0 0 0.18rem #f97316,
+      0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ========================================
+   DRAG-LAYER (перетаскиваемые карты)
+   ======================================== */
+#drag-layer {
+  pointer-events: none; /* Слой не блокирует клики */
+  overflow: visible;    /* Разрешаем рендер за пределами */
+  contain: layout style; /* Оптимизация перерисовки */
+}
+
+#drag-layer > div {
+  pointer-events: auto; /* Но сами карты должны получать события */
+}
+
+/* ========================================
+   AUTO-MOVE (авто-укладка)
+   ======================================== */
+body.auto-moving {
+  cursor: wait;
+}
+
+body.auto-moving .card,
+body.auto-moving [class*="w-card-"] {
+  pointer-events: none;
+  cursor: wait;
+  opacity: 0.95;
+}
+
+.auto-moving .card {
+  transition: all 0.15s ease;
+}
+
+/* ========================================
+   МОДАЛКИ (победа / подтверждение)
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-in {
+  animation-duration: 0.2s;
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.zoom-in-95 {
+  animation-name: zoomIn95;
+}
+
+/* ========================================
+   IOS СМУЗ-СКРОЛЛ
+   ======================================== */
+#app,
+#columns,
+body {
+  -webkit-overflow-scrolling: touch; 
+}

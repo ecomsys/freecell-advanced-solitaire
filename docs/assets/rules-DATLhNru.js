@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./viewport-BTCmaHax.js";t.addLoadedClass(),t.calcScrollbarWidth(),t.addTouchClass();var{scaleFactor:r,destroy:i}=e({baseSiteWidth:1536,baseFontSize:16});n({breakpoint:1536,designWidth:1536});

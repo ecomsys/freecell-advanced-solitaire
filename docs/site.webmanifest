@@ -1,0 +1,17 @@
+{
+  "name": "Солитер (FreeCell) — классический пасьянс",
+  "short_name": "Солитер",
+  "description": "Классический пасьянс FreeCell с банком и домом. Играйте бесплатно на ПК и телефоне.",
+  "start_url": "/games/soliter",
+  "display": "standalone",
+  "theme_color": "#113d12",
+  "background_color": "#113d12",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/games/soliter/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }    
+  ]
+}

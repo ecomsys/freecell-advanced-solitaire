@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ru">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Солитер (FreeCell) — Правила игры</title>
+    <meta
+      name="description"
+      content="Правила классического пасьянса Солитер (FreeCell). Перекладывайте карты, используйте банк и собирайте дом."
+    />
+    <meta
+      name="keywords"
+      content="солитер, freecell, пасьянс, правила, карточная игра"
+    />
+
+    <meta name="author" content="EcomSys" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- THEME -->
+    <meta name="theme-color" content="#113d12" />
+    <meta name="msapplication-navbutton-color" content="#113d12" />
+
+    <!-- iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Солитер" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <!-- Android -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:title" content="Солитер (FreeCell) — классический пасьянс" />
+    <meta
+      property="og:description"
+      content="Играйте в классический пасьянс Солитер. Перекладывайте карты, собирайте масти в дом. Бесплатно, без регистрации."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ecomsys.ru/games/soliter/" />
+    <meta property="og:image" content="https://ecomsys.ru/games/soliter/preview.png" />
+    <meta property="og:site_name" content="Солитер (FreeCell)" />
+    <meta property="og:locale" content="ru_RU" />
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Солитер (FreeCell) — классический пасьянс" />
+    <meta
+      name="twitter:description"
+      content="Играйте в классический пасьянс Солитер. Перекладывайте карты, собирайте масти в дом."
+    />
+    <meta name="twitter:image" content="https://ecomsys.ru/games/soliter/preview.png" />
+
+    <!-- CANONICAL -->
+    <link rel="canonical" href="https://ecomsys.ru/games/soliter/" />
+
+    <!-- FAVICONS (пути относительно корня сайта) -->
+    <link rel="icon" type="image/x-icon" href="/games/soliter/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/games/soliter/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/games/soliter/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/games/soliter/favicon-16x16.png"
+    />
+
+    <!-- PWA MANIFEST -->
+    <link rel="manifest" href="/games/soliter/site.webmanifest" />
+
+    <style>
+      body {
+        min-height: 100dvh;
+        margin: 0;
+        padding: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .rules-card {
+        backdrop-filter: blur(0.625rem);
+        background: rgba(255, 255, 255, 0.97);
+      }
+      /* Плавный скролл для якорей */
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Убираем скролл-бар для чистоты */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.3);
+      }
+    </style>
+    <script type="module" crossorigin src="/games/soliter/assets/rules-DATLhNru.js"></script>
+    <link rel="modulepreload" crossorigin href="/games/soliter/assets/viewport-BTCmaHax.js">
+    <link rel="stylesheet" crossorigin href="/games/soliter/assets/viewport-DQaORUHb.css">
+  </head>
+
+  <body
+    class="bg-[#113d12] bg-[url('/images/table-bg.webp')] bg-[length:100%_100%] bg-no-repeat bg-fixed"
+  >
+    <div class="min-h-screen min-w-[20rem] flex items-center justify-center pt-6 pb-10 px-4">
+      <div
+        class="max-w-2xl w-full rules-card rounded-2xl shadow-2xl overflow-hidden border border-white/40"
+      >
+        <!--ШАПКА: Градиент + Глубина + Блик -->
+        <div
+          class="relative bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 text-white p-6 text-center overflow-hidden"
+        >
+          <!-- Внутренняя глубина (виньетка) -->
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/10 pointer-events-none"
+          ></div>
+          <!-- Диагональный блик -->
+          <div
+            class="absolute -inset-full top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 animate-shimmer pointer-events-none"
+          ></div>
+          <!-- Декоративные символы -->
+          <div class="absolute top-2 left-4 text-2xl opacity-30">♠</div>
+          <div class="absolute bottom-2 right-4 text-2xl opacity-30">♥</div>
+
+          <div class="relative">
+            <div class="text-6xl mb-2 drop-shadow-lg animate-bounce">🃏</div>
+            <h1 class="text-3xl font-bold text-black drop-shadow-sm">
+              Правила игры
+            </h1>
+            <p class="text-black/90 mt-1 font-medium">Солитер (FreeCell)</p>
+          </div>
+        </div>
+
+        <!-- СОДЕРЖАНИЕ -->
+        <div class="p-6 text-gray-800 space-y-5">
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#target"></use>
+              </svg>
+              <span> Цель игры</span>
+            </h2>
+            <p class="mt-2 leading-relaxed">
+              Собрать все 52 карты в
+              <span class="font-bold text-emerald-700">«Дома»</span> (справа
+              вверху) по мастям — от Туза до Короля.
+            </p>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#freecell"></use>
+              </svg>
+              <span class="text-2xl">Банк (FreeCells)</span>
+            </h2>
+            <p class="mt-2 leading-relaxed">
+              4 свободные ячейки слева вверху. Сюда можно
+              <span class="font-semibold">временно положить любую карту</span>,
+              чтобы освободить место для манёвров.
+            </p>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#home"></use>
+              </svg>
+              <span class="text-2xl">Дома (Foundations)</span>
+            </h2>
+            <p class="mt-2 leading-relaxed">
+              4 фундамента справа вверху. Собираем по мастям строго по
+              возрастанию:
+            </p>
+            <div
+              class="font-mono bg-emerald-50 p-3 rounded-lg text-center mt-2 text-sm border border-emerald-100"
+            >
+              A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q → K
+            </div>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#move"></use>
+              </svg>
+              <span class="text-2xl"> Перемещение карт</span>
+            </h2>
+            <p class="mt-2 leading-relaxed">
+              В игровых колонках карты перекладываются по правилу:
+            </p>
+            <ul class="list-disc list-inside mt-2 space-y-1.5 text-gray-700">
+              <li>
+                <span class="font-semibold">Чередование цвета</span> (красное <span class="text-red-500">♥♦</span>
+                → чёрное ♠♣ или наоборот)
+              </li>
+              <li>
+                Рангом <span class="font-semibold">на 1 меньше</span> (К → Д, 10
+                → 9, 5 → 4 и т.д.)
+              </li>
+              <li>
+                В <span class="font-semibold">пустую колонку</span> можно
+                положить любую карту
+              </li>
+            </ul>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#stack"></use>
+              </svg>
+              <span class="text-2xl">Перетаскивание стопок</span>
+            </h2>
+            <p class="mt-2 leading-relaxed">
+              Можно перекладывать
+              <span class="font-bold text-amber-700">целые стопки карт</span>, а
+              не только по одной!
+            </p>
+            <ul class="list-disc list-inside mt-2 space-y-1.5 text-gray-700">
+              <li>
+                Стопка должна быть
+                <span class="font-semibold">правильно уложена</span>
+                (чередование цвета + ранг -1)
+              </li>
+              <li>
+                Чтобы взять стопку —
+                <span class="font-semibold">зажми любую карту</span> в ней,
+                программа сама определит лимит
+              </li>
+              <li>
+                Перенос стопки работает
+                <span class="font-semibold">только между колонками</span> (не в
+                банк/дом)
+              </li>
+            </ul>
+            <div
+              class="mt-3 p-3 bg-amber-50 rounded-lg border border-amber-200 text-sm"
+            >
+              <strong>Лимит переноса:</strong> зависит от свободных ячеек и
+              колонок.<br />
+              Формула:
+              <code class="bg-white px-1 rounded"
+                >(1 + пустые банки) × 2<sup>пустые колонки</sup></code
+              >
+            </div>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#sparkless"></use>
+              </svg>
+              <span class="text-2xl">Анимации и фидбэк</span>
+            </h2>
+            <ul class="list-disc list-inside mt-2 space-y-1.5 text-gray-700">
+              <li>
+                Карты плавно <span class="font-semibold">летят</span> в цель при
+                перемещении
+              </li>
+              <li>
+                <span class="font-semibold">Цветная подсветка</span> показывает
+                доступные ходы
+              </li>
+              <li>Звуковые эффекты при успешном ходе и победе</li>
+              <li>
+                На мобильных: скролл страницы работает параллельно с драгом карт
+              </li>
+            </ul>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#bot"></use>
+              </svg>
+              <span class="text-2xl">Авто-укладка</span>
+            </h2>
+            <p class="mt-2 leading-relaxed">
+              Если карту можно положить в «Дом» — она туда
+              <span class="font-semibold">автоматически улетит</span> с красивой
+              анимацией полёта и звуком успеха.
+            </p>
+          </div>
+
+          <div class="border-b border-gray-200 pb-4">
+            <h2
+              class="text-xl font-bold text-emerald-700 flex items-center gap-2"
+            >
+              <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                <use href="./icons/sprite/sprite.svg#gamepad"></use>
+              </svg>
+              <span class="text-2xl">Управление</span>
+            </h2>
+            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                <p class="flex items-center gap-2 font-semibold text-emerald-700">
+                  <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                    <use href="./icons/sprite/sprite.svg#monitor"></use>
+                  </svg>
+                  <span>Компьютер</span>
+                </p>
+                <p class="text-sm text-gray-600 mt-1">
+                  Зажми ЛКМ → веди → отпусти в целевой зоне
+                </p>
+              </div>
+              <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                <p class="flex items-center gap-2 font-semibold text-emerald-700">
+                  <svg class="w-6 h-6 drop-shadow-sm text-amber-500">
+                    <use href="./icons/sprite/sprite.svg#smartphone"></use>
+                  </svg>
+                  <span>Телефон</span>
+                </p>
+                <p class="text-sm text-gray-600 mt-1">
+                  Коснись пальцем → веди → отпусти. Скролл страницы работает
+                  отдельно.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Совет в рамке -->
+          <div
+            class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-xl border border-emerald-200/60"
+          >
+            <p class="text-sm text-emerald-900 leading-relaxed">
+              <span class="font-bold">Совет мастера:</span> Используй «Банк»
+              для временного хранения ключевых карт. Освобождай целые колонки —
+              это удваивает лимит переноса стопок и открывает новые возможности!
+            </p>
+          </div>
+        </div>
+
+        <!-- КНОПКА НАЗАД (VIP-стиль) -->
+        <div
+          class="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border-t border-gray-200"
+        >
+          <a
+            href="/games/soliter"
+            class="group block w-full relative overflow-hidden py-4 px-6 rounded-2xl font-bold text-lg text-black transition-all duration-300 active:scale-95 text-center"
+          >
+            <!-- Градиент + свечение -->
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 group-hover:from-amber-500 group-hover:via-yellow-600 group-hover:to-amber-700 transition-all duration-300"
+            ></div>
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            ></div>
+            <div
+              class="absolute inset-0 shadow-lg shadow-amber-500/40 group-hover:shadow-amber-500/60 transition-shadow duration-300 rounded-2xl"
+            ></div>
+            <!-- Текст -->
+            <span class="relative flex items-center justify-center gap-2">
+              Вернуться в меню
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кнопка НАЗАД (плавающая, улучшенная) -->
+    <a
+      href="/games/soliter"
+      class="cursor-pointer fixed top-4 sm:top-8 left-2.5 sm:left-8 w-[5rem] h-[5rem] rounded-full flex items-center justify-center bg-gradient-to-br from-white/25 to-white/15 backdrop-blur-md border border-white/40 shadow-lg shadow-black/25 hover:from-white/35 hover:to-white/25 hover:scale-105 hover:shadow-xl hover:shadow-black/40 text-white hover:text-amber-200 transition-all duration-300 active:scale-95"
+    >
+      <svg class="w-[3.4375rem] h-[3.4375rem] drop-shadow-sm">
+        <use xlink:href="./icons/sprite/sprite.svg#back"></use>
+      </svg>
+    </a>
+
+    <!-- Анимация блика в шапке -->
+    <style>
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%) skewX(12deg);
+        }
+        100% {
+          transform: translateX(200%) skewX(12deg);
+        }
+      }
+      .animate-shimmer {
+        animation: shimmer 3s ease-in-out infinite;
+        animation-delay: 1.5s;
+      }
+    </style>
+  </body>
+</html>

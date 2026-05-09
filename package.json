@@ -1,0 +1,24 @@
+{
+  "name": "freecell-game",
+  "version": "1.0.0",
+  "description": "Солитер (FreeCell) — классический пасьянс c банком и домом",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+     "svg": "node .npm/svg.js"
+  },
+  "keywords": [],
+  "author": "ecomsys",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "tailwindcss": "^4.2.4",
+    "vite": "^8.0.10"
+  },
+  "devDependencies": {
+    "svg-sprite": "^2.0.4",
+    "url": "^0.11.4"
+  }
+}
